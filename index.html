@@ -5,71 +5,169 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Th&#7867; H&#7885;c 3500 Ch&#7919; H&aacute;n - H&#7879; Th&#7889;ng H&#7885;c T&#7853;p</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <style>
         :root {
-            --ink: #172033;
-            --muted: #64748b;
+            --primary: #006D6F;
+            --primary-hover: #008487;
+            --primary-light: #E6F4F4;
+            --background: #F7FAFA;
+            --sidebar-background: #FDFEFE;
+            --border: #DCE8E8;
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
             --panel: #ffffff;
-            --border: #e2e8f0;
-            --accent: #2563eb;
-            --accent-soft: #eff6ff;
+            --shadow-soft: 0 18px 45px rgba(15, 75, 76, .08);
         }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
             margin: 0;
             font-family: 'Inter', system-ui, sans-serif;
-            background-color: #f8fafc;
-            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(230, 244, 244, .8), transparent 34rem),
+                var(--background);
+            color: var(--text-primary);
             font-size: 17px;
             line-height: 1.75;
         }
+        body.text-slate-800 { color: var(--text-primary); }
         .hanzi-font { font-family: 'Noto Sans SC', sans-serif; }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        .card-learned { background-color: #ecfdf5; border-color: #a7f3d0; }
+        ::-webkit-scrollbar-track { background: #edf6f6; }
+        ::-webkit-scrollbar-thumb { background: #bdd7d7; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8bbcbc; }
+        .app-shell {
+            width: min(100%, 95rem);
+            margin: 0 auto;
+            padding: 1.25rem;
+        }
+        .app-header {
+            padding: .5rem .4rem 1.15rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+        .app-header h1 {
+            color: var(--text-primary);
+            font-size: 1.18rem;
+            line-height: 1.35;
+            letter-spacing: 0;
+            margin-bottom: .35rem;
+            text-align: left;
+        }
+        .app-header p {
+            color: var(--text-secondary);
+            font-size: .88rem;
+            line-height: 1.55;
+            text-align: left;
+        }
+        .card-learned { background-color: var(--primary-light); border-color: #A9D6D6; }
         .number-btn { -webkit-tap-highlight-color: transparent; }
         .top-nav {
-            position: sticky;
-            top: 0;
+            position: fixed;
+            top: 1.25rem;
+            bottom: 1.25rem;
+            left: max(1.25rem, calc((100vw - 95rem) / 2 + 1.25rem));
             z-index: 20;
-            background: rgba(248, 250, 252, .94);
+            width: 260px;
+            display: flex;
+            flex-direction: column;
+            background: rgba(253, 254, 254, .96);
             backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
+            border: 1px solid var(--border);
+            border-radius: 1.4rem;
+            box-shadow: var(--shadow-soft);
+            padding: 1rem;
         }
         .tab-strip {
             display: flex;
-            gap: .55rem;
-            overflow-x: auto;
-            padding: .8rem max(1rem, calc((100vw - 80rem) / 2 + 1rem));
+            flex-direction: column;
+            gap: .35rem;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: .15rem .15rem .35rem;
             scrollbar-width: thin;
         }
         .tab-button {
-            flex: 0 0 auto;
-            border: 1px solid var(--border);
-            border-radius: .8rem;
-            padding: .48rem .8rem;
-            background: var(--panel);
-            color: #475569;
-            font-size: .88rem;
+            width: 100%;
+            border: 1px solid transparent;
+            border-radius: .75rem;
+            padding: .64rem .78rem .64rem .95rem;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: .9rem;
             font-weight: 600;
-            line-height: 1.45;
-            transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+            line-height: 1.35;
+            text-align: left;
+            position: relative;
+            transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+            white-space: nowrap;
         }
-        .tab-button:hover { border-color: #bfdbfe; color: #1d4ed8; }
+        .tab-button:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            transform: translateX(3px);
+        }
+        .tab-button:focus-visible {
+            outline: 3px solid rgba(0, 132, 135, .28);
+            outline-offset: 2px;
+        }
         .tab-button[aria-selected="true"] {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: var(--primary);
+            border-color: var(--primary);
             color: #fff;
-            box-shadow: 0 7px 16px rgba(37, 99, 235, .22);
+            box-shadow: 0 10px 22px rgba(0, 109, 111, .22);
+            transform: translateX(0);
+        }
+        .tab-button[aria-selected="true"]::before {
+            content: "";
+            position: absolute;
+            left: .45rem;
+            top: 50%;
+            width: 3px;
+            height: 1.25rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .9);
+            transform: translateY(-50%);
+        }
+        #app {
+            margin-left: 292px;
+            padding-top: .3rem;
+        }
+        #app > section {
+            background: rgba(255, 255, 255, .92);
+            border-color: var(--border);
+            box-shadow: 0 12px 32px rgba(15, 75, 76, .06);
+        }
+        #progressPercent,
+        .meaning span {
+            color: var(--primary);
+        }
+        #progressBar {
+            background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+        }
+        #filterSelect,
+        #searchInput {
+            border-color: var(--border);
+            background: #fbfdfd;
+            color: var(--text-primary);
+        }
+        #filterSelect:focus,
+        #searchInput:focus {
+            box-shadow: 0 0 0 3px rgba(0, 132, 135, .22);
+            border-color: var(--primary-hover);
         }
         .study-card h3 { font-size: 1.2rem; line-height: 1.5; }
         .study-card .meaning,
         .study-card li { font-size: 1rem; line-height: 1.78; }
         .study-card .label { font-size: .8rem; }
+        .study-card {
+            border-color: var(--border);
+            box-shadow: 0 10px 24px rgba(15, 75, 76, .05);
+        }
+        .study-card:hover {
+            border-color: #B9DCDC;
+        }
         .tab-panel[hidden] { display: none; }
         #cardsContainer { animation: panel-in .2s ease; }
         @keyframes panel-in {
@@ -81,6 +179,59 @@
             .study-card .meaning,
             .study-card li { font-size: 1.05rem; }
         }
+        @media (max-width: 1024px) and (min-width: 768px) {
+            .app-shell { padding: 1rem; }
+            .top-nav {
+                width: 240px;
+                top: 1rem;
+                bottom: 1rem;
+                left: 1rem;
+            }
+            #app { margin-left: 264px; }
+            .app-header h1 { font-size: 1.05rem; }
+            .app-header p { font-size: .82rem; }
+        }
+        @media (max-width: 767px) {
+            .app-shell {
+                padding: 0;
+            }
+            .top-nav {
+                position: sticky;
+                top: 0;
+                left: 0;
+                bottom: auto;
+                width: 100%;
+                border-radius: 0 0 1.1rem 1.1rem;
+                border-width: 0 0 1px;
+                padding: .85rem .95rem;
+            }
+            .app-header {
+                padding: 0 0 .7rem;
+                margin-bottom: .7rem;
+            }
+            .tab-strip {
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding-bottom: .2rem;
+            }
+            .tab-button {
+                flex: 0 0 auto;
+                width: auto;
+                text-align: center;
+                padding: .58rem .78rem;
+            }
+            .tab-button:hover {
+                transform: translateY(-1px);
+            }
+            .tab-button[aria-selected="true"]::before {
+                display: none;
+            }
+            #app {
+                margin-left: 0;
+                padding: 1rem;
+            }
+        }
         @media (max-width: 420px) {
             .study-card { gap: .85rem; padding: 1rem; }
             .study-card .hanzi-side { width: 4.5rem; }
@@ -89,16 +240,16 @@
     </style>
 </head>
 <body class="text-slate-800">
-    <header class="max-w-7xl mx-auto px-4 pt-8 pb-6 text-center">
-        <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3 tracking-tight">Th&#7867; T&#7915; Ch&#7919; H&aacute;n</h1>
-        <p class="text-slate-500">&#212;n t&#7853;p 3500 ch&#7919; H&aacute;n t&#7915; B&#7843;ng ch&#7919; H&aacute;n quy ph&#7841;m</p>
-    </header>
+    <div class="app-shell">
+        <nav class="top-nav" aria-label="Nh&oacute;m ch&#7919; H&aacute;n">
+            <header class="app-header">
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3 tracking-tight">Th&#7867; T&#7915; Ch&#7919; H&aacute;n</h1>
+                <p class="text-slate-500">&#212;n t&#7853;p 3500 ch&#7919; H&aacute;n t&#7915; B&#7843;ng ch&#7919; H&aacute;n quy ph&#7841;m</p>
+            </header>
+            <div id="tabList" class="tab-strip" role="tablist" aria-label="C&aacute;c nh&oacute;m 100 ch&#7919;" aria-orientation="vertical"></div>
+        </nav>
 
-    <nav class="top-nav" aria-label="Nh&oacute;m ch&#7919; H&aacute;n">
-        <div id="tabList" class="tab-strip" role="tablist" aria-label="C&aacute;c nh&oacute;m 100 ch&#7919;"></div>
-    </nav>
-
-    <main id="app" class="max-w-7xl mx-auto px-4 py-7">
+        <main id="app" class="max-w-7xl mx-auto px-4 py-7">
         <section class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-100 mb-7" aria-label="Ti&#7871;n &#273;&#7897; h&#7885;c t&#7853;p">
             <div class="flex justify-between items-end gap-4 mb-2">
                 <div>
@@ -106,17 +257,17 @@
                     <p class="text-sm text-slate-500" id="progressText">&#272;&atilde; thu&#7897;c: 0 / 0 ch&#7919;</p>
                     <p class="text-sm text-slate-500" id="tabSummary"></p>
                 </div>
-                <div class="text-2xl font-bold text-emerald-500" id="progressPercent">0%</div>
+                <div class="text-2xl font-bold text-[#006D6F]" id="progressPercent">0%</div>
             </div>
             <div class="w-full bg-slate-100 rounded-full h-3">
-                <div id="progressBar" class="bg-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                <div id="progressBar" class="bg-[#006D6F] h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
         </section>
 
         <section class="flex flex-col lg:flex-row justify-between items-center mb-7 gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100" aria-label="B&#7897; l&#7885;c">
             <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-3 ml-auto">
                 <label class="sr-only" for="filterSelect">L&#7885;c ti&#7871;n &#273;&#7897;</label>
-                <select id="filterSelect" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700">
+                <select id="filterSelect" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#008487] text-slate-700">
                     <option value="all">Hi&#7875;n th&#7883; t&#7845;t c&#7843;</option>
                     <option value="unlearned">Ch&#432;a h&#7885;c</option>
                     <option value="learned">&#272;&atilde; h&#7885;c thu&#7897;c</option>
@@ -124,7 +275,7 @@
                 <label class="relative w-full sm:w-72">
                     <span class="sr-only">T&igrave;m ch&#7919;, Pinyin, H&aacute;n Vi&#7879;t</span>
                     <input type="text" id="searchInput" placeholder="T&igrave;m ch&#7919;, Pinyin, H&aacute;n Vi&#7879;t..."
-                        class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#008487]">
                     <svg class="w-5 h-5 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
@@ -136,7 +287,8 @@
             <h2 id="panelTitle" class="sr-only">Ch&#7919; 1 - 100</h2>
             <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
         </section>
-    </main>
+        </main>
+    </div>
 
     <script>
         const sourceSets = [
@@ -3779,9 +3931,17 @@
             const tabList = document.getElementById('tabList');
             const markup = Array.from({ length: tabCount }, (_, index) => {
                 const { start, end } = tabBounds(index);
-                return `<button id="tab-${index + 1}" class="tab-button" type="button" role="tab" aria-selected="${index === 0}" aria-controls="activePanel" data-tab="${index}">${start + 1}&ndash;${end}</button>`;
+                return `<button id="tab-${index + 1}" class="tab-button" type="button" role="tab" aria-selected="${index === 0}" aria-controls="activePanel" data-tab="${index}" aria-label="Ch&#7919; ${start + 1} &#273;&#7871;n ${end}">${start + 1}&ndash;${end}</button>`;
             }).join('');
             tabList.innerHTML = markup;
+        }
+
+        function isCompactTabs() {
+            return window.matchMedia('(max-width: 767px)').matches;
+        }
+
+        function syncTabOrientation() {
+            document.getElementById('tabList').setAttribute('aria-orientation', isCompactTabs() ? 'horizontal' : 'vertical');
         }
 
         function activateTab(index, focusTab = false) {
@@ -3793,7 +3953,8 @@
                 if (selected && focusTab) button.focus();
             });
             const activeButton = document.getElementById(`tab-${activeTab + 1}`);
-            activeButton.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            const compactTabs = isCompactTabs();
+            activeButton.scrollIntoView({ behavior: 'smooth', inline: compactTabs ? 'center' : 'nearest', block: compactTabs ? 'nearest' : 'center' });
             document.getElementById('activePanel').setAttribute('aria-labelledby', activeButton.id);
             renderCards();
         }
@@ -3851,12 +4012,12 @@
                 container.innerHTML = filteredData.map(item => {
                     const learned = isLearned(item);
                     const wordsHtml = item.words.map(word => `<li class="flex items-start"><span class="text-slate-300 mr-2">&bull;</span> <span>${word}</span></li>`).join('');
-                    const cardClass = learned ? 'card-learned' : 'bg-white border-slate-200';
+                    const cardClass = learned ? 'card-learned' : 'bg-white';
                     return `
                         <article class="study-card rounded-2xl border p-5 flex flex-row gap-5 transition-all shadow-sm hover:shadow-md ${cardClass}">
                             <div class="hanzi-side flex flex-col items-center flex-shrink-0 w-20">
                                 <button type="button" onclick="toggleLearned(${item.globalIndex})" aria-label="&#272;&aacute;nh d&#7845;u ch&#7919; ${item.char} &#273;&atilde; thu&#7897;c"
-                                    class="number-btn w-10 h-10 rounded-full flex items-center justify-center font-bold mb-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-emerald-400 ${learned ? 'bg-emerald-500 text-white ring-4 ring-emerald-100 shadow-md scale-110' : 'bg-slate-100 text-slate-500 border border-slate-200 hover:bg-slate-200'}">
+                                    class="number-btn w-10 h-10 rounded-full flex items-center justify-center font-bold mb-3 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#008487] ${learned ? 'bg-[#006D6F] text-white ring-4 ring-[#E6F4F4] shadow-md scale-110' : 'bg-[#F7FAFA] text-slate-500 border border-[#DCE8E8] hover:bg-[#E6F4F4]'}">
                                     ${item.originalIndex}
                                 </button>
                                 <div class="text-5xl text-slate-800 hanzi-font font-medium mt-1">${item.char}</div>
@@ -3865,7 +4026,7 @@
                                 <div class="flex justify-between items-start mb-1">
                                     <h3 class="font-bold text-slate-800">${item.pinyin}</h3>
                                 </div>
-                                <div class="meaning text-slate-600 mb-3">H&aacute;n Vi&#7879;t: <span class="font-medium text-blue-600">${item.hv}</span></div>
+                                <div class="meaning text-slate-600 mb-3">H&aacute;n Vi&#7879;t: <span class="font-medium text-[#006D6F]">${item.hv}</span></div>
                                 <div class="mt-auto pt-3 border-t border-slate-100/60">
                                     <p class="label font-semibold text-slate-400 uppercase tracking-wider mb-2">T&#7893; t&#7915;:</p>
                                     <ul class="text-slate-700 space-y-1.5">${wordsHtml}</ul>
@@ -3882,19 +4043,21 @@
             if (button) activateTab(Number(button.dataset.tab));
         });
         document.getElementById('tabList').addEventListener('keydown', event => {
-            if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+            if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault();
             let target = activeTab;
-            if (event.key === 'ArrowRight') target = (activeTab + 1) % tabCount;
-            if (event.key === 'ArrowLeft') target = (activeTab - 1 + tabCount) % tabCount;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = (activeTab + 1) % tabCount;
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = (activeTab - 1 + tabCount) % tabCount;
             if (event.key === 'Home') target = 0;
             if (event.key === 'End') target = tabCount - 1;
             activateTab(target, true);
         });
         document.getElementById('searchInput').addEventListener('input', handleSearch);
         document.getElementById('filterSelect').addEventListener('change', handleFilter);
+        window.addEventListener('resize', syncTabOrientation);
 
         createTabs();
+        syncTabOrientation();
         activateTab(0);
     </script>
 </body>
